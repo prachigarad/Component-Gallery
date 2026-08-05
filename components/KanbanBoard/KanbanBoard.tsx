@@ -6,7 +6,6 @@ import styles from './KanbanBoard.module.css';
 /* ------------------------------------------------------------------ */
 
 export type Priority = 'low' | 'medium' | 'high';
-
 export interface KanbanCard {
   id: string;
   title: string;
