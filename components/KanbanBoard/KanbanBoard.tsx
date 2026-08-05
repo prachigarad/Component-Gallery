@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styles from './KanbanBoard.module.css';
-
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
 /* ------------------------------------------------------------------ */
@@ -662,7 +661,6 @@ function AddColumnForm({ onAdd }: { onAdd: (title: string) => void }) {
       </button>
     );
   }
-
   return (
     <form
       className={styles.addColumnForm}

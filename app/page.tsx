@@ -5,8 +5,9 @@ import Scheduler from '../components/ScedulerComp/Scheduler';
 import InfoDrawer from '../components/InfoDrawer/InfoDrawer';
 import styles from './page.module.css';
 import KanbanBoard from '@/components/KanbanBoard/KanbanBoard';
+import InvoiceGenerator from '@/components/Invoicegenerator/Invoicegenerator';
 
-type View = 'home' | 'scheduler' | 'barcode' | 'kanban';
+type View = 'home' | 'scheduler' | 'barcode' | 'kanban' | 'invoice';
 
 const TOOLS: {
   key: View;
@@ -43,6 +44,16 @@ const TOOLS: {
     info: [
       'The Kanban Board helps you visualize your workflow and track progress across tasks.',
       'Create columns for different stages, add cards for tasks, and move them as work progresses.',
+    ],
+  },
+  {
+    key: 'invoice',
+    title: 'Invoice Generator',
+    desc: 'Create, preview, and print professional invoices and receipts.',
+    icon: '💰',
+    info: [
+      'Fill in your business details, client info, and line items to build a professional invoice.',
+      'Hit "Download / Print PDF" to save or print a clean receipt — no extra software needed.',
     ],
   },
 ];
@@ -289,6 +300,7 @@ export default function SchedularPage() {
               {view === 'scheduler' && <Scheduler />}
               {view === 'barcode' && <BarcodeGenerator />}
               {view === 'kanban' && <KanbanBoard />}
+              {view === 'invoice' && <InvoiceGenerator />}
             </div>
 
             <InfoDrawer
