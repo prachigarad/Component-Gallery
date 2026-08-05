@@ -1,0 +1,133 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+.gutter {
+  border-right: 1px solid #f0f0f0;
+}
+
+.headCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+.weekDay {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.dayNum {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.today {
+  background: #2563eb;
+  color: #fff;
+}
+
+.allDayRow {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  border-bottom: 1px solid #f0f0f0;
+  min-height: 36px;
+  flex-shrink: 0;
+}
+
+.allDayLabel {
+  font-size: 10px;
+  color: #9ca3af;
+  padding: 10px 6px 0 0;
+  text-align: right;
+  border-right: 1px solid #f0f0f0;
+}
+
+.allDayChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 8px;
+}
+
+.allDayChip {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.scrollArea {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  min-height: 60px;
+  border-bottom: 1px solid #f9f9f9;
+  cursor: pointer;
+}
+
+.row:hover .slot {
+  background: #f8faff;
+}
+
+.hourLabel {
+  font-size: 10px;
+  color: #9ca3af;
+  padding: 8px 8px 0 0;
+  text-align: right;
+  border-right: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+.slot {
+  padding: 4px 8px;
+  min-height: 60px;
+}
+
+.event {
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.evTime {
+  font-size: 10px;
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+.evTitle {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.evDesc {
+  font-size: 11px;
+  opacity: 0.75;
+}

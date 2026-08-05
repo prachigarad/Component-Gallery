@@ -1,0 +1,99 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 52px repeat(7, 1fr);
+  border-bottom: 1px solid #f0f0f0;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.gutter {
+  border-right: 1px solid #f0f0f0;
+}
+
+.headCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  border-right: 1px solid #f0f0f0;
+}
+
+.dayName {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dayNum {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 500;
+  color: #111827;
+  margin-top: 2px;
+}
+
+.today {
+  background: #2563eb;
+  color: #fff;
+}
+
+.scrollArea {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 52px repeat(7, 1fr);
+  min-height: 52px;
+  border-bottom: 1px solid #f9f9f9;
+}
+
+.row:hover {
+  background: #fafafa;
+}
+
+.hourLabel {
+  font-size: 10px;
+  color: #9ca3af;
+  padding: 6px 6px 0 0;
+  text-align: right;
+  border-right: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+.cell {
+  border-right: 1px solid #f0f0f0;
+  padding: 2px 3px;
+  cursor: pointer;
+  min-height: 52px;
+}
+
+.cell:hover {
+  background: #eff6ff;
+}
+
+.chip {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

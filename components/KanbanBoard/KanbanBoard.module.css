@@ -1,0 +1,502 @@
+/* ------------------------------------------------------------------ */
+/*  Tokens                                                              */
+/* ------------------------------------------------------------------ */
+
+.board {
+  --ink: #1b1f2a;
+  --ink-soft: #565c6d;
+  --paper: #eceef2;
+  --paper-card: #ffffff;
+  --line: #dadde4;
+  --accent-default: #5b5fef;
+  --danger: #d64545;
+  --radius: 10px;
+  --font-ui: -apple-system, 'Inter', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: #f4f5f7;
+  min-height: 100%;
+  overflow-x: auto;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  box-sizing: border-box;
+}
+
+.board * {
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Column                                                              */
+/* ------------------------------------------------------------------ */
+
+.column {
+  --accent: var(--accent-default);
+  flex: 0 0 288px;
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 40px);
+  border: 1px solid transparent;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.columnDragOver {
+  border-color: var(--accent);
+  background: #e4e7ee;
+}
+
+.columnHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 10px 4px;
+}
+
+.columnStripe {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: 0 0 auto;
+}
+
+.columnTitle {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: text;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.titleInput {
+  flex: 1;
+  font-size: 13.5px;
+  font-weight: 700;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--paper-card);
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  background: rgba(0, 0, 0, 0.05);
+  padding: 2px 6px;
+  border-radius: 20px;
+}
+
+.countOver {
+  color: #fff;
+  background: var(--danger);
+}
+
+.iconBtn {
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.iconBtn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--danger);
+}
+
+.wipWarning {
+  font-size: 11px;
+  color: #9a3a12;
+  background: #fde3d0;
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin: 0 2px 8px 2px;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Card list & drop slots                                             */
+/* ------------------------------------------------------------------ */
+
+.cardList {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 2px;
+  margin: -2px;
+}
+
+.dropSlot {
+  height: 6px;
+  border-radius: 4px;
+  margin: 1px 0;
+  transition:
+    height 0.12s ease,
+    background 0.12s ease;
+}
+
+.dropSlotActive {
+  height: 34px;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(91, 95, 239, 0.12),
+    rgba(91, 95, 239, 0.12) 6px,
+    rgba(91, 95, 239, 0.22) 6px,
+    rgba(91, 95, 239, 0.22) 12px
+  );
+  border: 1.5px dashed var(--accent-default);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Card                                                                */
+/* ------------------------------------------------------------------ */
+
+.card {
+  background: var(--paper-card);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  box-shadow: 0 1px 2px rgba(20, 22, 30, 0.06);
+  cursor: grab;
+  border: 1px solid var(--line);
+  transition:
+    box-shadow 0.12s ease,
+    transform 0.12s ease;
+}
+
+.card:hover {
+  box-shadow: 0 3px 10px rgba(20, 22, 30, 0.12);
+  transform: translateY(-1px);
+}
+
+.cardDragging {
+  opacity: 0.4;
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.priorityDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex: 0 0 auto;
+}
+
+.priority_low {
+  background: #8b8fa3;
+}
+
+.priority_medium {
+  background: #e0a63a;
+}
+
+.priority_high {
+  background: #d64545;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+  padding-left: 14px;
+}
+
+.label {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: #eef0f6;
+  color: var(--ink-soft);
+}
+
+.dueDate {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  padding: 2px 6px;
+  border-radius: 20px;
+  background: #eef0f6;
+}
+
+.dueDateLate {
+  color: #9a1c1c;
+  background: #fbe0e0;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Add forms / buttons                                                */
+/* ------------------------------------------------------------------ */
+
+.addCardBtn {
+  border: none;
+  background: none;
+  text-align: left;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 6px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.addCardBtn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--ink);
+}
+
+.quickAddForm,
+.addColumnForm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 2px 0 2px;
+}
+
+.quickAddInput {
+  resize: none;
+  border: 1px solid var(--accent-default);
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  background: var(--paper-card);
+  color: var(--ink);
+}
+
+.quickAddInput:focus,
+.fieldInput:focus,
+.fieldTextarea:focus {
+  outline: 2px solid var(--accent-default);
+  outline-offset: 1px;
+}
+
+.quickAddActions {
+  display: flex;
+  gap: 6px;
+}
+
+.addColumnBtn {
+  flex: 0 0 288px;
+  height: 42px;
+  border: 1.5px dashed var(--line);
+  background: transparent;
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.addColumnBtn:hover {
+  border-color: var(--accent-default);
+  color: var(--accent-default);
+}
+
+.addColumnForm {
+  flex: 0 0 288px;
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Buttons                                                             */
+/* ------------------------------------------------------------------ */
+
+.primaryBtn,
+.secondaryBtn,
+.dangerBtn {
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-family: inherit;
+}
+
+.primaryBtn {
+  background: var(--accent-default);
+  color: #fff;
+}
+
+.primaryBtn:hover {
+  background: #4a4ddb;
+}
+
+.secondaryBtn {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
+.secondaryBtn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.dangerBtn {
+  background: transparent;
+  color: var(--danger);
+  border-color: transparent;
+}
+
+.dangerBtn:hover {
+  background: #fbe0e0;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Modal                                                               */
+/* ------------------------------------------------------------------ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 22, 30, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal {
+  background: var(--paper-card);
+  border-radius: 12px;
+  padding: 22px;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.fieldLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.hint {
+  text-transform: none;
+  font-weight: 400;
+  color: var(--ink-soft);
+  opacity: 0.8;
+}
+
+.fieldInput,
+.fieldTextarea {
+  font-size: 13.5px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-family: inherit;
+  background: var(--paper-card);
+}
+
+.fieldTextarea {
+  resize: vertical;
+}
+
+.fieldRow {
+  display: flex;
+  gap: 12px;
+}
+
+.fieldRow .fieldLabel {
+  flex: 1;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.modalActionsRight {
+  display: flex;
+  gap: 8px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Accessibility                                                       */
+/* ------------------------------------------------------------------ */
+
+.card:focus-visible,
+.iconBtn:focus-visible,
+.addCardBtn:focus-visible,
+.addColumnBtn:focus-visible,
+.primaryBtn:focus-visible,
+.secondaryBtn:focus-visible,
+.dangerBtn:focus-visible {
+  outline: 2px solid var(--accent-default);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .column,
+  .dropSlot {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Small screens                                                       */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 640px) {
+  .board {
+    padding: 12px;
+    gap: 12px;
+  }
+  .column,
+  .addColumnBtn,
+  .addColumnForm {
+    flex-basis: 260px;
+  }
+}

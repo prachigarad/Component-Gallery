@@ -1,0 +1,252 @@
+/* BarcodeGenerator.module.css */
+
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f0f11;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  padding: 24px;
+}
+
+.card {
+  background: #18181b;
+  border: 1px solid #2d2d35;
+  border-radius: 16px;
+  padding: 36px 40px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+
+.header {
+  margin-bottom: 28px;
+}
+
+.title {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #52525b;
+  margin: 0 0 6px 0;
+  font-weight: 500;
+}
+
+.subtitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f4f4f5;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* ---- input area ---- */
+
+.inputRow {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.textInput {
+  flex: 1;
+  background: #09090b;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #e4e4e7;
+  font-family: inherit;
+  font-size: 14px;
+  padding: 11px 14px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.textInput::placeholder {
+  color: #52525b;
+}
+
+.textInput:focus {
+  border-color: #6366f1;
+}
+
+.typeSelect {
+  background: #09090b;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #a1a1aa;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 11px 12px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.typeSelect:focus {
+  border-color: #6366f1;
+}
+
+.hint {
+  font-size: 11px;
+  color: #52525b;
+  margin: 0 0 20px 2px;
+  letter-spacing: 0.04em;
+}
+
+.generateBtn {
+  width: 100%;
+  background: #6366f1;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 13px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease;
+  margin-bottom: 28px;
+}
+
+.generateBtn:hover {
+  background: #4f46e5;
+}
+
+.generateBtn:active {
+  transform: scale(0.985);
+}
+
+.generateBtn:disabled {
+  background: #3f3f46;
+  color: #71717a;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---- output area ---- */
+
+.outputArea {
+  background: #09090b;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  padding: 28px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.barcodeCanvas {
+  background: #fff;
+  border-radius: 4px;
+  padding: 12px 16px 8px;
+  display: block;
+  max-width: 100%;
+}
+
+.barcodeLabel {
+  font-size: 12px;
+  color: #71717a;
+  letter-spacing: 0.08em;
+  word-break: break-all;
+  text-align: center;
+}
+
+.actionRow {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.downloadBtn,
+.copyBtn {
+  flex: 1;
+  background: transparent;
+  border: 1px solid #3f3f46;
+  border-radius: 7px;
+  color: #a1a1aa;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 9px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: all 0.15s ease;
+}
+
+.downloadBtn:hover,
+.copyBtn:hover {
+  border-color: #6366f1;
+  color: #c7d2fe;
+}
+
+/* ---- empty / error states ---- */
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 0 8px;
+}
+
+.emptyIcon {
+  font-size: 32px;
+  line-height: 1;
+  opacity: 0.35;
+}
+
+.emptyText {
+  font-size: 12px;
+  color: #52525b;
+  letter-spacing: 0.06em;
+}
+
+.errorText {
+  font-size: 12px;
+  color: #f87171;
+  letter-spacing: 0.04em;
+  text-align: center;
+  padding: 8px 0;
+}
+
+/* ---- copied toast ---- */
+
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #22c55e;
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 10px 20px;
+  border-radius: 6px;
+  pointer-events: none;
+  animation: fadeInOut 1.8s ease forwards;
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

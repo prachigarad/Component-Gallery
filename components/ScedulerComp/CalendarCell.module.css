@@ -1,0 +1,47 @@
+.cell {
+  min-height: 96px;
+  padding: 6px;
+  border-right: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  background: #ffffff;
+  cursor: default;
+  user-select: none;
+  transition: background 0.1s;
+}
+
+.cell:hover {
+  background: #fafafa;
+}
+
+.cellOtherMonth {
+  background: #fafafa;
+}
+
+.dayNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: #111827;
+}
+
+.dayNumOther {
+  color: #d1d5db;
+}
+
+.dayNumToday {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.overflow {
+  font-size: 10px;
+  color: #9ca3af;
+  padding: 0 4px;
+  margin-top: 1px;
+}
